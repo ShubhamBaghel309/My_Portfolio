@@ -105,7 +105,7 @@ export default function Contact() {
           </motion.a>
 
           <motion.a
-            href="https://www.linkedin.com/in/shubham-baghel"
+            href="https://www.linkedin.com/in/shubham-baghel-478266310/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center p-8 bg-[#0a0a0a] rounded-lg border border-gray-800 hover:border-purple-500 transition-colors"

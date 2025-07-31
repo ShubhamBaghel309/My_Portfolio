@@ -39,7 +39,7 @@ const projects = [
     ],
     image: "/images/projects/resume-tool.png",
     technologies: ["Llama 3.3", "PyPDF2", "LangChain", "Streamlit"],
-    liveDemo: "#",
+    liveDemo: "https://www.youtube.com/watch?v=zkM7Snp8Zks",
     sourceCode: "https://github.com/ShubhamBaghel309/Resume_Tailor.git"
   },
   {
