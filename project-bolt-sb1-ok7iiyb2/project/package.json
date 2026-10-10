@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "playwright test",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -14,6 +16,8 @@
     "clsx": "^2.1.0",
     "firebase": "^11.1.0",
     "framer-motion": "^11.0.8",
+    "gsap": "^3.13.0",
+    "three": "^0.180.0",
     "lucide-react": "^0.344.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -21,6 +25,11 @@
   },
   "devDependencies": {
     "@types/react": "^18.2.55",
+    "@types/three": "^0.180.0",
+    "@eslint/js": "^8.57.0",
+    "@playwright/test": "^1.56.0",
+    "globals": "^15.14.0",
+    "typescript-eslint": "^7.18.0",
     "@types/react-dom": "^18.2.19",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.4.20",

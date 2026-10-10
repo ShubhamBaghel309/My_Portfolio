@@ -1,101 +1,33 @@
-import { motion, useScroll } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { profile } from '../data/portfolio';
+
+const links = [{ id: 'projects', label: 'Work' }, { id: 'experience', label: 'Experience' }, { id: 'about', label: 'About' }, { id: 'contact', label: 'Contact' }];
 
 export default function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { scrollY } = useScroll();
-
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
   useEffect(() => {
-    return scrollY.onChange(() => {
-      setIsScrolled(scrollY.get() > 0);
-    });
-  }, [scrollY]);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80; // Height of the fixed navbar
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-  return (
-    <motion.header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        isScrolled ? 'bg-black/80 backdrop-blur-md' : 'bg-transparent'
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <motion.a
-          href="/"
-          className="text-2xl font-bold text-white"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          
-        </motion.a>
-
-        <ul className="flex items-center gap-2 md:gap-4">
-          <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <a
-              href="#about"
-              onClick={(e) => handleNavClick(e, 'about')}
-              className="px-4 py-2 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition-colors"
-            >
-              About
-            </a>
-          </motion.li>
-          <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <a
-              href="#experience"
-              onClick={(e) => handleNavClick(e, 'experience')}
-              className="px-4 py-2 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition-colors"
-            >
-              Experience
-            </a>
-          </motion.li>
-          <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <a
-              href="#projects"
-              onClick={(e) => handleNavClick(e, 'projects')}
-              className="px-4 py-2 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition-colors"
-            >
-              Projects
-            </a>
-          </motion.li>
-          <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, 'contact')}
-              className="px-4 py-2 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition-colors"
-            >
-              Contact
-            </a>
-          </motion.li>
-          <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <a
-              href="/images/projects/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition-colors"
-            >
-              Resume
-            </a>
-          </motion.li>
-        </ul>
-      </nav>
-    </motion.header>
-  );
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: '-15% 0px -55% 0px' });
+    links.forEach(link => { const section = document.getElementById(link.id); if (section) observer.observe(section); });
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
+    const resize = () => { if (window.innerWidth > 760) setOpen(false); };
+    window.addEventListener('keydown', close);
+    window.addEventListener('resize', resize);
+    return () => { observer.disconnect(); window.removeEventListener('keydown', close); window.removeEventListener('resize', resize); };
+  }, []);
+  return <header className="site-header">
+    <nav className="nav shell" aria-label="Main navigation">
+      <a className="brand" href="#home" onClick={() => setOpen(false)} aria-label="Shubham Baghel, home"><span className="wordmark">SB<span>.</span></span><span className="brand-name">Shubham Baghel</span></a>
+      <div className="desktop-nav">{links.map(link => <a key={link.id} href={'#' + link.id} className={active === link.id ? 'nav-link active' : 'nav-link'} aria-current={active === link.id ? 'location' : undefined}>{link.label}</a>)}</div>
+      <a className="resume-link" href={profile.resume} target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} /></a>
+      <button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'}>{open ? <X size={22} /> : <Menu size={22} />}</button>
+    </nav>
+    <AnimatePresence>{open && <motion.div id="mobile-navigation" className="mobile-nav" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      {links.map(link => <a key={link.id} href={'#' + link.id} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={20} /></a>)}
+    </motion.div>}</AnimatePresence>
+  </header>;
 }

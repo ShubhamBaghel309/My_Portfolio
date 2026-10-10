@@ -1,4 +1,12 @@
 {
+  "scripts": {
+    "setup": "npm --prefix project-bolt-sb1-ok7iiyb2/project install",
+    "dev": "npm --prefix project-bolt-sb1-ok7iiyb2/project run dev",
+    "build": "npm --prefix project-bolt-sb1-ok7iiyb2/project run build",
+    "lint": "npm --prefix project-bolt-sb1-ok7iiyb2/project run lint",
+    "test": "npm --prefix project-bolt-sb1-ok7iiyb2/project run test",
+    "preview": "npm --prefix project-bolt-sb1-ok7iiyb2/project run preview"
+  },
   "dependencies": {
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.469.0"

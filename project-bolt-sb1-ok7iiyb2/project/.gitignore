@@ -33,3 +33,9 @@ dist-ssr
 myenv/
 
 .vercel
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+.vercel
+.env*

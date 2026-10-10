@@ -3,6 +3,8 @@ import { X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
+import { profile } from '../data/portfolio';
+
 export default function Resume() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
@@ -38,7 +40,7 @@ export default function Resume() {
 
       <div className="flex-1 w-full h-full bg-[#0a0a0a]">
         <object
-          data="/assets/resume.pdf"
+          data={profile.resume}
           type="application/pdf"
           className="w-full h-full"
           onLoad={() => setIsLoading(false)}
@@ -47,11 +49,12 @@ export default function Resume() {
             <p className="text-white">
               PDF cannot be displayed. 
               <a 
-                href="/assets/resume.pdf" 
-                download 
+                href={profile.resume} 
+                target="_blank" 
+                rel="noreferrer"
                 className="text-purple-400 hover:text-purple-300 ml-2"
               >
-                Download instead
+                Open Google Drive instead
               </a>
             </p>
           </div>

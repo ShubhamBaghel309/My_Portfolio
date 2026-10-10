@@ -1,45 +1,22 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
+import About from './components/About';
 import Contact from './components/Contact';
 
-function MainContent() {
+export default function App() {
   return (
-    <>
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Contact />
-    </>
-  );
-}
-
-function App() {
-  const location = useLocation();
-
-  return (
-    <div className="bg-[#0a0a0a]">
+    <MotionConfig reducedMotion="user" transition={{ type: 'spring', bounce: 0, duration: 0.4 }}>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navigation />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<MainContent />} />
-        </Routes>
-      </AnimatePresence>
-    </div>
+      <main id="main"><Hero /><Projects /><Experience /><About /><Contact /></main>
+      <footer className="footer shell">
+        <a className="wordmark" href="#home">SB<span>.</span></a>
+        <p>Shubham Baghel <span>© {new Date().getFullYear()}</span></p>
+        <a href="#home">Back to top ↑</a>
+      </footer>
+    </MotionConfig>
   );
 }
-
-function WrappedApp() {
-  return (
-    <Router>
-      <App />
-    </Router>
-  );
-}
-
-export default WrappedApp;

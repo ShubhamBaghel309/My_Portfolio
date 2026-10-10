@@ -24,5 +24,6 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
     },
-  }
+  },
+  { files: ['playwright.config.ts'], languageOptions: { globals: globals.node } }
 );
